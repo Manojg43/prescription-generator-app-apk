@@ -36,163 +36,21 @@ The application has been refactored into three main pages:
   - **Dynamic Search**: Search by first name, last name, or mobile number (results appear without pressing Enter)
   - **Patient Statistics**: Display visit count, treatments given, prescriptions for each patient
   - **Date Filter**: Filter patient history by date range using Material-UI date pickers
-  - **Attractive Table UI**: Material-UI table with hover effects showing:
-    - Patient name
-    - Mobile number
-    - Visit date & time
-    - Pain diagnosed
-    - Treatment given
-    - Medicines prescribed
-  - **Export Options**:
-    - Export to PDF with jsPDF and autotable
-    - Export to Excel using xlsx library
-  - **Individual Prescription Download**: Click icon to download specific prescription as PDF
+  - **Export Options**: Export patient history to PDF and Excel formats
 
-## 🗄️ Database Collections
+## 🎨 Key Features
 
-The application uses Firebase Firestore with the following collections:
+### Multi-page Navigation
+- React Router for seamless page transitions
+- Three distinct pages:
+  1. Doctor/Admin setup (`/`)
+  2. Patient management (`/patient`)
+  3. History view (`/history`)
 
-1. **treatments** - Stores treatment options
-   - Fields: `name`, `id`
-
-2. **pains** - Stores pain/symptom options
-   - Fields: `name`, `id`
-
-3. **medicines** - Stores medicine names
-   - Fields: `name`, `id`
-
-4. **doses** - Stores dosage options
-   - Fields: `name`, `id`
-
-5. **patients** - Stores patient information
-   - Fields: `firstName`, `lastName`, `address`, `mobile`, `createdAt`
-
-6. **prescriptions** - Stores prescription records
-   - Fields: `patientId`, `patientName`, `mobile`, `pain`, `treatment`, `medicines[]`, `createdAt`
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 18.2.0
-- **UI Framework**: Material-UI (@mui/material) 5.14.0
-- **Icons**: Material-UI Icons (@mui/icons-material) 5.14.0
-- **Routing**: React Router DOM 6.20.1
-- **Database**: Firebase Firestore 10.7.1
-- **Date Pickers**: @mui/x-date-pickers 6.18.0 with date-fns 2.30.0
-- **PDF Generation**: jsPDF 2.5.1 with jspdf-autotable 3.8.2
-- **Excel Export**: xlsx 0.18.5
-- **Styling**: Emotion (@emotion/react, @emotion/styled)
-
-## 📋 Prerequisites
-
-Before you begin, ensure you have:
-- Node.js (v14.0 or higher)
-- npm (v6.0 or higher)
-- A Firebase account
-
-## 🔧 Firebase Setup
-
-### 1. Create a Firebase Project
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Click "Add Project" or "Create a Project"
-3. Enter your project name (e.g., "prescription-generator")
-4. Choose whether to enable Google Analytics (optional)
-5. Click "Create Project"
-
-### 2. Enable Firestore Database
-1. In your Firebase project, navigate to "Firestore Database"
-2. Click "Create database"
-3. Choose "Start in production mode" or "Start in test mode"
-4. Select your preferred location
-5. Click "Enable"
-
-### 3. Get Firebase Configuration
-1. Go to Project Settings (gear icon)
-2. Scroll down to "Your apps" section
-3. Click the web icon (</>) to add a web app
-4. Register your app with a nickname
-5. Copy the Firebase configuration object
-
-### 4. Configure Firebase in Your App
-Replace the configuration in `src/firebase.js` with your Firebase credentials:
-
-```javascript
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-```
-
-## 🚀 Installation
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/Manojg43/prescription-generator-react.git
-cd prescription-generator-react
-```
-
-2. **Install dependencies**
-```bash
-npm install
-```
-
-3. **Configure Firebase**
-- Update `src/firebase.js` with your Firebase credentials (see Firebase Setup above)
-
-4. **Start the development server**
-```bash
-npm start
-```
-
-The application will open in your browser at `http://localhost:3000`
-
-## 📱 Application Usage
-
-### First Time Setup
-1. **Navigate to Doctor/Admin Page** (`/`)
-2. **Add Master Data**:
-   - Add common treatments (e.g., "Physiotherapy", "Medication", "Surgery")
-   - Add pain types (e.g., "Back Pain", "Headache", "Joint Pain")
-   - Add medicines (e.g., "Paracetamol", "Ibuprofen", "Aspirin")
-   - Add doses (e.g., "1-0-1", "0-1-0", "1-1-1")
-
-### Adding a New Patient
-1. **Navigate to Patient Page** (`/patient`)
-2. **Enter mobile number** in search field
-3. If patient doesn't exist:
-   - Click "Add Patient" button
-   - Fill in First Name, Last Name, Address
-   - Select Pain and Treatment
-   - Click "Save Patient"
-4. **Generate Prescription**:
-   - Click "Generate Prescription" button
-   - Select Medicine from dropdown
-   - Select Dose from dropdown
-   - Click "Add Medicine"
-   - Repeat for multiple medicines
-   - Click "Save & Generate PDF"
-5. Prescription is automatically downloaded and saved to database
-
-### Viewing Patient History
-1. **Navigate to Patient History Page** (`/history`)
-2. **Search for patient** by name or mobile number
-3. **Filter by date range** (optional)
-4. **View complete history** in the table
-5. **Export options**:
-   - Click "Export to PDF" for complete filtered history
-   - Click "Export to Excel" for spreadsheet format
-   - Click PDF icon on any row to download that specific prescription
-
-## 🎨 Features Highlights
-
-### Material-UI Design
-- Clean, professional interface with Material-UI components
-- Responsive layout that works on all devices
-- Attractive table with hover effects
-- Intuitive navigation with AppBar
+### Master Data Management
+- CRUD operations for Treatments, Pains, Medicines, and Doses
+- Pre-configuration of all dropdown options
+- Centralized data management for doctors/admins
 
 ### Smart Search & Autocomplete
 - Real-time patient search without form submission
@@ -216,6 +74,8 @@ The application will open in your browser at `http://localhost:3000`
 ```
 prescription-generator-react/
 ├── public/
+│   ├── index.html
+│   └── manifest.json           # PWA manifest for APK generation
 ├── src/
 │   ├── pages/
 │   │   ├── DoctorAdminPage.js      # Master data management
@@ -240,6 +100,172 @@ prescription-generator-react/
 - ✅ Firebase Firestore integration for all collections
 - ✅ Date range filtering
 - ✅ Auto-download prescriptions
+- ✅ Added manifest.json for PWA/APK support
+
+## 📱 APK Generation Guide
+
+This repository is configured to generate Android APK files using two methods: Capacitor and PWABuilder.
+
+### Method 1: Using Capacitor (Recommended for Full Native Features)
+
+#### Prerequisites
+- Node.js and npm installed
+- Android Studio installed
+- Java Development Kit (JDK) 11 or higher
+
+#### Steps:
+
+1. **Install Capacitor**
+   ```bash
+   npm install @capacitor/core @capacitor/cli
+   npm install @capacitor/android
+   ```
+
+2. **Initialize Capacitor**
+   ```bash
+   npx cap init
+   ```
+   - App name: `Prescription Generator`
+   - App ID: `com.prescription.generator` (or your preferred package name)
+   - Web directory: `build`
+
+3. **Build the React App**
+   ```bash
+   npm run build
+   ```
+
+4. **Add Android Platform**
+   ```bash
+   npx cap add android
+   ```
+
+5. **Sync Web Assets to Android**
+   ```bash
+   npx cap sync android
+   ```
+
+6. **Open in Android Studio**
+   ```bash
+   npx cap open android
+   ```
+
+7. **Build APK in Android Studio**
+   - In Android Studio, go to `Build` → `Build Bundle(s) / APK(s)` → `Build APK(s)`
+   - The APK will be generated in `android/app/build/outputs/apk/debug/`
+
+8. **For Signed Release APK**
+   - Go to `Build` → `Generate Signed Bundle / APK`
+   - Follow the wizard to create a keystore and sign your APK
+   - Release APK will be in `android/app/build/outputs/apk/release/`
+
+### Method 2: Using PWABuilder (Quick and Easy)
+
+#### Prerequisites
+- A deployed web app (on Firebase Hosting, Netlify, Vercel, etc.)
+- manifest.json configured (already included in `/public`)
+
+#### Steps:
+
+1. **Deploy Your React App**
+   ```bash
+   npm run build
+   # Deploy to your hosting platform
+   ```
+
+2. **Visit PWABuilder**
+   - Go to [https://www.pwabuilder.com/](https://www.pwabuilder.com/)
+
+3. **Generate APK**
+   - Enter your deployed app URL
+   - Click "Start"
+   - Review the PWA score and manifest
+   - Click on "Package For Stores"
+   - Select "Android" and click "Generate"
+   - Download the generated APK
+
+4. **Customize (Optional)**
+   - You can customize icons, splash screens, and other settings before generating
+   - Ensure your manifest.json has all required fields
+
+### manifest.json Configuration
+
+The `manifest.json` file in `/public` directory is pre-configured with:
+- App name and short name
+- Icons (192x192 and 512x512)
+- Display mode: standalone
+- Start URL
+- Theme and background colors
+- Orientation: portrait
+
+**Important**: Replace placeholder icons with your actual app icons before generating APK.
+
+### Firebase Hosting Deployment (for PWABuilder)
+
+If using Firebase Hosting:
+
+```bash
+# Install Firebase CLI
+npm install -g firebase-tools
+
+# Login to Firebase
+firebase login
+
+# Initialize Firebase
+firebase init hosting
+
+# Deploy
+npm run build
+firebase deploy
+```
+
+### Testing Your APK
+
+1. **Enable Unknown Sources** on your Android device
+   - Settings → Security → Enable "Unknown Sources"
+
+2. **Install the APK**
+   - Transfer the APK to your device
+   - Open the APK file to install
+
+3. **Test All Features**
+   - Verify all pages load correctly
+   - Test Firebase connectivity
+   - Check PDF generation
+   - Verify search and export functions
+
+### APK Optimization Tips
+
+1. **Reduce Bundle Size**
+   ```bash
+   # Analyze bundle
+   npm run build -- --stats
+   ```
+
+2. **Enable Service Worker** (for offline support)
+   - Uncomment service worker in `src/index.js`
+   - This enables offline functionality
+
+3. **Optimize Images**
+   - Use WebP format for images
+   - Compress icons and assets
+
+4. **Configure App Permissions** (Capacitor only)
+   - Edit `android/app/src/main/AndroidManifest.xml`
+   - Add required permissions (Internet, Storage, etc.)
+
+### Troubleshooting
+
+**Issue**: APK won't install
+- **Solution**: Enable "Install from Unknown Sources" in device settings
+
+**Issue**: Firebase not connecting in APK
+- **Solution**: Ensure Firebase config is correct and API keys are not restricted to specific domains
+
+**Issue**: PDF generation fails in APK
+- **Solution**: Check that jsPDF is properly bundled and fonts are included
+
+**Issue**: Icons not showing
+- **Solution**: Ensure icon paths in manifest.json are correct and icons exist in `/public` folder
 
 ## 🤝 Contributing
 
@@ -258,3 +284,5 @@ Manojg43
 - Material-UI for the excellent component library
 - Firebase for the real-time database
 - jsPDF and xlsx for export functionality
+- Capacitor for native mobile app capabilities
+- PWABuilder for easy APK generation
